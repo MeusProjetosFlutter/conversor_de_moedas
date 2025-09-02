@@ -36,8 +36,10 @@ dependencies:
   cupertino_icons: ^1.0.8
 
 dev_dependencies:
+  http: ^1.5.0
   flutter_test:
     sdk: flutter
+
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
