@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import "package:http/http.dart" as http;
+import "dart:convert";
+import "package:async/async.dart";
+
+
+
 
 class ConversorDeMoeda extends StatefulWidget {
   const ConversorDeMoeda({super.key, required this.title});
@@ -10,6 +16,10 @@ class ConversorDeMoeda extends StatefulWidget {
 }
 
 class _ConversorDeMoedaState extends State<ConversorDeMoeda> {
+  TextEditingController dolarController = TextEditingController();
+  TextEditingController realController = TextEditingController();
+  TextEditingController euroController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -26,20 +36,24 @@ class _ConversorDeMoedaState extends State<ConversorDeMoeda> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(Icons.monetization_on, size: 150, color: Colors.amber),
-          buildTextField("Reais", "R\$"),
-          buildTextField("Dólares", "US\$"),
-          buildTextField("Euros", "€"),
-
+          buildTextField("Reais", "R\$", realController),
+          buildTextField("Dólares", "US\$", dolarController),
+          buildTextField("Euros", "€", euroController),
         ],
       ),
     );
   }
 }
 
-Widget buildTextField(String label, String iconText){
+Widget buildTextField(
+  String label,
+  String iconText,
+  TextEditingController controller,
+) {
   return Padding(
     padding: const EdgeInsets.all(8.0),
     child: TextField(
+      controller: controller,
       style: TextStyle(color: Colors.amber),
       keyboardType: TextInputType.number,
       decoration: InputDecoration(
@@ -62,5 +76,4 @@ Widget buildTextField(String label, String iconText){
       ),
     ),
   );
-
 }
